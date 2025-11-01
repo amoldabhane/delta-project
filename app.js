@@ -70,7 +70,7 @@ const store = MongoStore.create(
     }
 );
 
-store.on("error", () => 
+store.on("error", (err) => 
 {
     console.log("ERROR in MONGO SESSION STORE", err);
 });
@@ -81,7 +81,7 @@ const sessionOptions = {
     resave: false,
     saveUninitialized: true,
     cookie: {
-        expires: Date.now() * 7 * 24 * 60 * 60 * 1000,
+        expires: Date.now() +  7 * 24 * 60 * 60 * 1000,
         maxAge: 7 * 24 * 60 * 60 * 1000,
         httpOnly: true
     }
@@ -106,9 +106,10 @@ passport.deserializeUser(User.deserializeUser());
 
 app.use((req, res, next) =>
 {
+    res.locals.currUser = req.user;
     res.locals.success = req.flash("success");
     res.locals.error = req.flash("error");
-    res.locals.currUser = req.user;
+    
     
     next();
 });
