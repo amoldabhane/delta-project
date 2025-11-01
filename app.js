@@ -114,6 +114,11 @@ app.use((req, res, next) =>
     next();
 });
 
+app.get("/testuser", (req, res) => {
+  console.log("Current user:", req.user);
+  res.render("layouts/boilerplate");
+});
+
 app.get("/demouser", async (req, res) =>
 {
 let fakeUser = new User({
