@@ -22,7 +22,7 @@ let {username, email, password} = req.body;
             return next(err);
         }
         req.flash("success", "welcome to wanderlust");
-    res.redirect(res.locals.redirectUrl);
+    res.redirect(res.locals.redirectUrl || "/listings");
     });
     
     } catch(e)

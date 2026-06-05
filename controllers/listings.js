@@ -47,8 +47,8 @@ module.exports.createListing = async (req, res, next) =>
  
  
    
-   let url = req.file.path;
-  let filename = req.file.filename;
+   let url = req.file ? req.file.path : "https://images.unsplash.com/photo-1552733407-5d5c46c3bb3b?w=800";
+let filename = req.file ? req.file.filename : "defaultimage";
 const newListing = new Listing(req.body.listing);
 newListing.owner = req.user._id;
 newListing.image = {url, filename};

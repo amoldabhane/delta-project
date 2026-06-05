@@ -87,6 +87,11 @@ const sessionOptions = {
     }
 };
 
+// Add this near the top of your routes in app.js
+app.get("/", (req, res) => {
+  res.redirect("/listings");   // or res.render("home")
+});
+
 // app.get("/", (req, res) =>
 // {
 //     res.send("hii i am root");
@@ -106,7 +111,7 @@ passport.deserializeUser(User.deserializeUser());
 
 app.use((req, res, next) =>
 {
-    res.locals.currUser = req.user;
+    res.locals.currUser = req.user || null;
     res.locals.success = req.flash("success");
     res.locals.error = req.flash("error");
     
@@ -114,10 +119,6 @@ app.use((req, res, next) =>
     next();
 });
 
-app.get("/testuser", (req, res) => {
-  console.log("Current user:", req.user);
-  res.render("layouts/boilerplate");
-});
 
 app.get("/demouser", async (req, res) =>
 {
